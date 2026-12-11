@@ -1,0 +1,1948 @@
+{
+ "formato": "valoracao-portfolio",
+ "versao": 1,
+ "exportadoEm": "2026-12-08T03:16:43.556Z",
+ "times": {
+  "t_rt_dados": {
+   "nome": "RT de Dados",
+   "criadoEm": "2025-02-03T13:30:00.000Z"
+  }
+ },
+ "squads": {
+  "s_obras": {
+   "nome": "Squad Obras e Manutenção",
+   "timeId": "t_rt_dados",
+   "criadoEm": "2025-02-04T13:07:00.000Z"
+  },
+  "s_compras": {
+   "nome": "Squad Compras e Fornecedores",
+   "timeId": "t_rt_dados",
+   "criadoEm": "2025-02-05T13:32:00.000Z"
+  },
+  "s_contratos": {
+   "nome": "Squad Contratos e Jurídico",
+   "timeId": "t_rt_dados",
+   "criadoEm": "2025-02-06T13:56:00.000Z"
+  },
+  "s_dq": {
+   "nome": "Squad Qualidade de Dados",
+   "timeId": "t_rt_dados",
+   "criadoEm": "2025-02-07T13:50:00.000Z"
+  },
+  "s_facilities": {
+   "nome": "Squad Facilities e Energia",
+   "timeId": "t_rt_dados",
+   "criadoEm": "2025-02-08T13:01:00.000Z"
+  }
+ },
+ "projetos": {
+  "p_ex01": {
+   "nome": "Verificador Inteligente de Orçamentos",
+   "timeId": "t_rt_dados",
+   "squadId": "s_obras",
+   "okr": "sim",
+   "mrm": "sim",
+   "mrmId": "40211",
+   "wave": "sim",
+   "waveId": "7781",
+   "desc": "Compara cada orçamento de obra com a base histórica e a LPU e aponta itens com sobrepreço antes da aprovação.",
+   "params": {
+    "nome": "Verificador Inteligente de Orçamentos",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 0,
+    "opex": 0,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90l6xxqx",
+      "nome": "GOT · divergências de orçamento",
+      "mem": "Valor realizado pela GOT entre fev e out/2026 (R$ 2,48 MM em 9 meses), anualizado. Atribuição de 34,25%: volume novo que só o Verificador encontra somado às divergências extras sobre o que a GOT já achava.",
+      "met": "dir",
+      "per": "mes",
+      "origem": "med",
+      "a0": 83.33333333333333,
+      "valid": "Realizado de R$ 2,48 MM em 9 meses até 24/11. Só Verificador = 14,5% de volume novo + 23,1% × 85,5% de divergências extras.",
+      "vs": {
+       "base": {
+        "val": 275555.55555555556,
+        "cap": 100,
+        "atr": 34.25
+       },
+       "cons": {
+        "val": 275555.55555555556,
+        "cap": 70,
+        "atr": 34.25
+       },
+       "otim": {
+        "val": 275555.55555555556,
+        "cap": 100,
+        "atr": 34.25
+       }
+      },
+      "v": {
+       "val": 275555.55555555556,
+       "cap": 100,
+       "atr": 34.25
+      }
+     },
+     {
+      "id": "lmxe4o90lpml2l",
+      "nome": "GPCA · eficiência sobre o orçado",
+      "mem": "Orçamento previsto das UPEs da GPCA em 2027 (218 obras). Captura de 15% sobre o orçado e 23% de atribuição, porque 30 de cada 130 divergências só o modelo aponta.",
+      "met": "exp",
+      "per": "ano",
+      "origem": "pre",
+      "a0": 18.881727501025427,
+      "valid": "Forecast de 218 UPEs em 2027 (40 no restante de 2026). Confirmar orçamento e medir a captura real; 30 de cada 130 divergências só o Verificador acha.",
+      "vs": {
+       "base": {
+        "base": 548148997.46,
+        "inc": 100,
+        "sev": 100,
+        "cap": 15,
+        "atr": 23.08
+       },
+       "cons": {
+        "base": 548148997.46,
+        "inc": 100,
+        "sev": 100,
+        "cap": 10.5,
+        "atr": 23.08
+       },
+       "otim": {
+        "base": 548148997.46,
+        "inc": 100,
+        "sev": 100,
+        "cap": 18.75,
+        "atr": 23.08
+       }
+      },
+      "v": {
+       "base": 548148997.46,
+       "inc": 100,
+       "sev": 100,
+       "cap": 15,
+       "atr": 23.08
+      }
+     },
+     {
+      "id": "lmxe4o90lltj11",
+      "nome": "GOT · horas de análise",
+      "mem": "301 operações por mês analisadas a 20 minutos cada. Com o Verificador, 68 dispensam análise manual e as demais caem para 5 ou 15 minutos: redução média de 53,6% do tempo.",
+      "met": "tempo",
+      "per": "mes",
+      "origem": "pre",
+      "a0": 72.79345846865878,
+      "valid": "301 operações/mês a 20 min; 68 sem esforço manual e as demais em 5 ou 15 min. Cronometrar amostra no ritmo atual.",
+      "vs": {
+       "base": {
+        "vol": 301,
+        "min": 20,
+        "red": 53.552,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 301,
+        "min": 20,
+        "red": 37.4864,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 301,
+        "min": 20,
+        "red": 66.94,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 301,
+       "min": 20,
+       "red": 53.552,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90lda3bj",
+      "nome": "GPCA · horas por UPE",
+      "mem": "Cada UPE da GPCA leva cerca de 8 horas de análise. Estimativa da área de 30% de desoneração com o parecer automático.",
+      "met": "tempo",
+      "per": "ano",
+      "origem": "pre",
+      "a0": 18.34862385321101,
+      "valid": "8 h de análise por UPE e 30% de desoneração. Medir no piloto da GPCA.",
+      "vs": {
+       "base": {
+        "vol": 218,
+        "min": 480,
+        "red": 30,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 218,
+        "min": 480,
+        "red": 21,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 218,
+        "min": 480,
+        "red": 37.5,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 218,
+       "min": 480,
+       "red": 30,
+       "atr": 100
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90l6xxqx": {
+      "2026-02": 46300,
+      "2026-03": 49000,
+      "2026-04": 56000,
+      "2026-05": 62100,
+      "2026-06": 62700,
+      "2026-07": 77800,
+      "2026-08": 73600,
+      "2026-09": 88900,
+      "2026-10": 67500,
+      "2026-11": 94200
+     },
+     "lmxe4o90lpml2l": {
+      "2026-02": 150900,
+      "2026-03": 183600,
+      "2026-04": 222500,
+      "2026-05": 246500,
+      "2026-06": 242100,
+      "2026-07": 290000,
+      "2026-08": 312400,
+      "2026-09": 314700,
+      "2026-10": 348200,
+      "2026-11": 286500
+     },
+     "lmxe4o90lltj11": {
+      "2026-02": 19,
+      "2026-03": 29,
+      "2026-04": 27,
+      "2026-05": 29,
+      "2026-06": 35,
+      "2026-07": 42,
+      "2026-08": 43,
+      "2026-09": 47,
+      "2026-10": 39,
+      "2026-11": 43
+     },
+     "lmxe4o90lda3bj": {
+      "2026-02": 4,
+      "2026-03": 5,
+      "2026-04": 5,
+      "2026-05": 6,
+      "2026-06": 7,
+      "2026-07": 6,
+      "2026-08": 7,
+      "2026-09": 7,
+      "2026-10": 8,
+      "2026-11": 8
+     }
+    },
+    "obs": {
+     "2026": "Rodando na GOT desde fevereiro. GPCA entra em 2027; os meses de 2026 refletem só a GOT."
+    }
+   },
+   "resumo": {
+    "hmY": 20109451.62539853,
+    "hY": 1167.96608,
+    "fteY": 0.7156654901960784,
+    "vplH": 58606893.84492954,
+    "vpl": 58606893.84492954,
+    "liquido": false,
+    "nAlav": 4,
+    "nMem": 4,
+    "realHm": 3275500,
+    "projHm": 3772456.4814814813,
+    "realH": 416,
+    "projH": 471.12294055399946,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2025-11-18T13:18:00.000Z",
+   "atualizadoEm": "2026-12-04T18:21:00.000Z",
+   "autor": ""
+  },
+  "p_ex02": {
+   "nome": "Atest.AI · atestação de manutenções",
+   "timeId": "t_rt_dados",
+   "squadId": "s_obras",
+   "okr": "sim",
+   "mrm": "sim",
+   "mrmId": "40377",
+   "wave": "nao",
+   "waveId": "",
+   "desc": "Lê a OT, as fotos e a cotação da manutenção e emite um parecer de atestação, apontando sobrepreço e documentação faltante.",
+   "params": {
+    "nome": "Atest.AI · atestação de manutenções",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     60,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 900000,
+    "opex": 240000,
+    "soma": "ambos",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90mlwyn4",
+      "nome": "L4 A · sobrepreço nos aprovados de primeira",
+      "mem": "Montante aprovado de primeira em 2025 (R$ 99 MM). Auditoria por amostra mostrou 10% com sobrepreço; 13,5% é o desconto médio obtido quando há contestação.",
+      "met": "exp",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Nos aprovados sem contestação, % sinalizado com sobrepreço, auditado contra a LPU. 13,5% é o desconto medido na contestação.",
+      "vs": {
+       "base": {
+        "base": 98986574,
+        "inc": 10,
+        "sev": 13.5,
+        "cap": 80,
+        "atr": 100
+       },
+       "cons": {
+        "base": 98986574,
+        "inc": 10,
+        "sev": 13.5,
+        "cap": 56,
+        "atr": 100
+       },
+       "otim": {
+        "base": 98986574,
+        "inc": 10,
+        "sev": 13.5,
+        "cap": 100,
+        "atr": 100
+       }
+      },
+      "v": {
+       "base": 98986574,
+       "inc": 10,
+       "sev": 13.5,
+       "cap": 80,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90mcdjtz",
+      "nome": "L4 B · sobrepreço restante nos contestados",
+      "mem": "Montante já contestado (R$ 35,9 MM). O modelo ainda aponta cerca de 1% além do desconto negociado.",
+      "met": "exp",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Nos já contestados, quanto o modelo ainda aponta além dos 13,5% negociados.",
+      "vs": {
+       "base": {
+        "base": 35920924,
+        "inc": 10,
+        "sev": 1,
+        "cap": 80,
+        "atr": 100
+       },
+       "cons": {
+        "base": 35920924,
+        "inc": 10,
+        "sev": 1,
+        "cap": 56,
+        "atr": 100
+       },
+       "otim": {
+        "base": 35920924,
+        "inc": 10,
+        "sev": 1,
+        "cap": 100,
+        "atr": 100
+       }
+      },
+      "v": {
+       "base": 35920924,
+       "inc": 10,
+       "sev": 1,
+       "cap": 80,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90msrso9",
+      "nome": "L1 · análise de cotação",
+      "mem": "85,8 mil cotações por ano a 4,4 minutos. O parecer pronto corta 60% do tempo, medido em amostra cronometrada.",
+      "met": "tempo",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Amostra por faixa de valor, com cronômetro, com e sem o parecer do Atest.AI.",
+      "vs": {
+       "base": {
+        "vol": 85832,
+        "min": 4.4037,
+        "red": 60,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 85832,
+        "min": 4.4037,
+        "red": 42,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 85832,
+        "min": 4.4037,
+        "red": 75,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 85832,
+       "min": 4.4037,
+       "red": 60,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90mgao8c",
+      "nome": "L2 · atestação de OTs concluídas",
+      "mem": "103 mil OTs concluídas por ano a 3,7 minutos de conferência de escopo, fotos e documentos.",
+      "met": "tempo",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Conferir escopo, fotos e documentos com e sem o parecer, por faixa.",
+      "vs": {
+       "base": {
+        "vol": 103336,
+        "min": 3.7145,
+        "red": 60,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 103336,
+        "min": 3.7145,
+        "red": 42,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 103336,
+        "min": 3.7145,
+        "red": 75,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 103336,
+       "min": 3.7145,
+       "red": 60,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90mulnwm",
+      "nome": "L3 · devoluções",
+      "mem": "19,5 mil devoluções por ano; o apontamento pronto elimina a redação do motivo.",
+      "met": "tempo",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Cronometrar redigir o motivo e cobrar documento, com e sem o apontamento pronto.",
+      "vs": {
+       "base": {
+        "vol": 19462,
+        "min": 0.6666666666666666,
+        "red": 100,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 19462,
+        "min": 0.6666666666666666,
+        "red": 70,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 19462,
+        "min": 0.6666666666666666,
+        "red": 100,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 19462,
+       "min": 0.6666666666666666,
+       "red": 100,
+       "atr": 100
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {},
+    "obs": {}
+   },
+   "resumo": {
+    "hmY": 1097791.7384000001,
+    "hY": 7834.443948444444,
+    "fteY": 4.80051712527233,
+    "vplH": 2600976.0099563524,
+    "vpl": 4658758.897130618,
+    "liquido": true,
+    "nAlav": 5,
+    "nMem": 5,
+    "realHm": 0,
+    "projHm": 0,
+    "realH": 0,
+    "projH": 0,
+    "ult": ""
+   },
+   "criadoEm": "2026-03-10T13:49:00.000Z",
+   "atualizadoEm": "2026-11-28T16:18:00.000Z",
+   "autor": ""
+  },
+  "p_ex03": {
+   "nome": "PCP + PO · esteira de obras",
+   "timeId": "t_rt_dados",
+   "squadId": "s_obras",
+   "okr": "sim",
+   "mrm": "nao",
+   "mrmId": "",
+   "wave": "sim",
+   "waveId": "7590",
+   "desc": "Planejamento e controle da produção com pesquisa operacional para dimensionar e alocar gestores de obras.",
+   "params": {
+    "nome": "PCP + PO · esteira de obras",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2025,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 180000,
+    "opex": 0,
+    "soma": "ambos",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 1,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90mlkf25",
+      "nome": "Gestores de obras liberados",
+      "mem": "Backtest de 2025: as mesmas 96 obras seriam conduzidas por 5 gestores com a alocação da pesquisa operacional, contra 8 hoje. Custo de R$ 12 mil por mês com encargos.",
+      "met": "fte",
+      "per": "ano",
+      "origem": "bt",
+      "a0": null,
+      "valid": "Repetir o backtest fora da amostra (2026) com as restrições reais: região, porte, férias e afastamentos.",
+      "vs": {
+       "base": {
+        "sem": 8,
+        "com": 5,
+        "atr": 100
+       },
+       "cons": {
+        "sem": 8,
+        "com": 5.9,
+        "atr": 100
+       },
+       "otim": {
+        "sem": 8,
+        "com": 4.25,
+        "atr": 100
+       }
+      },
+      "v": {
+       "sem": 8,
+       "com": 5,
+       "atr": 100
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90mlkf25": {
+      "2026-01": 227,
+      "2026-02": 270,
+      "2026-03": 220,
+      "2026-04": 247,
+      "2026-05": 315,
+      "2026-06": 383,
+      "2026-07": 314,
+      "2026-08": 332,
+      "2026-09": 398,
+      "2026-10": 389,
+      "2026-11": 360
+     }
+    },
+    "obs": {
+     "2025": "Piloto em duas regionais a partir de abril.",
+     "2026": "Expansão nacional em março; férias de julho reduziram o ganho."
+    }
+   },
+   "resumo": {
+    "hmY": 0,
+    "hY": 4896,
+    "fteY": 3,
+    "vplH": 0,
+    "vpl": 981768.96,
+    "liquido": true,
+    "nAlav": 1,
+    "nMem": 1,
+    "realHm": 0,
+    "projHm": 0,
+    "realH": 3455,
+    "projH": 4488,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2025-01-20T13:39:00.000Z",
+   "atualizadoEm": "2026-12-01T10:44:00.000Z",
+   "autor": ""
+  },
+  "p_ex04": {
+   "nome": "Detector de sobrepreço em cotações",
+   "timeId": "t_rt_dados",
+   "squadId": "s_compras",
+   "okr": "sim",
+   "mrm": "sim",
+   "mrmId": "40502",
+   "wave": "sim",
+   "waveId": "7832",
+   "desc": "Sugere faixa de preço justo por item e fornecedor e sinaliza cotações fora da curva antes do pedido.",
+   "params": {
+    "nome": "Detector de sobrepreço em cotações",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     80,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 420000,
+    "opex": 120000,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90nfy8ce",
+      "nome": "Sobrepreço evitado nas compras indiretas",
+      "mem": "Gasto anual em compras indiretas de R$ 320 MM. No backtest de 2025, 6% das cotações tinham preço acima da faixa histórica; negociação recupera em média 35% da diferença.",
+      "met": "exp",
+      "per": "ano",
+      "origem": "bt",
+      "a0": 45,
+      "valid": "Comparar preço final negociado com a faixa sugerida, mês a mês, nas categorias piloto.",
+      "vs": {
+       "base": {
+        "base": 320000000,
+        "inc": 6,
+        "sev": 35,
+        "cap": 65,
+        "atr": 60
+       },
+       "cons": {
+        "base": 320000000,
+        "inc": 6,
+        "sev": 35,
+        "cap": 45.5,
+        "atr": 60
+       },
+       "otim": {
+        "base": 320000000,
+        "inc": 6,
+        "sev": 35,
+        "cap": 81.25,
+        "atr": 60
+       }
+      },
+      "v": {
+       "base": 320000000,
+       "inc": 6,
+       "sev": 35,
+       "cap": 65,
+       "atr": 60
+      }
+     },
+     {
+      "id": "lmxe4o90nl8axp",
+      "nome": "Horas de comprador na análise de cotação",
+      "mem": "2.600 cotações por mês, 18 minutos cada para montar o comparativo. A faixa pronta corta cerca de um terço do tempo.",
+      "met": "tempo",
+      "per": "mes",
+      "origem": "pre",
+      "a0": 45,
+      "valid": "Cronometrar 50 cotações com e sem a faixa sugerida.",
+      "vs": {
+       "base": {
+        "vol": 2600,
+        "min": 18,
+        "red": 35,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 2600,
+        "min": 18,
+        "red": 24.5,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 2600,
+        "min": 18,
+        "red": 43.75,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 2600,
+       "min": 18,
+       "red": 35,
+       "atr": 100
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90nfy8ce": {
+      "2026-05": 62500,
+      "2026-06": 58800,
+      "2026-07": 77700,
+      "2026-08": 94900,
+      "2026-09": 88500,
+      "2026-10": 101300,
+      "2026-11": 104500
+     },
+     "lmxe4o90nl8axp": {
+      "2026-05": 75,
+      "2026-06": 74,
+      "2026-07": 77,
+      "2026-08": 118,
+      "2026-09": 112,
+      "2026-10": 109,
+      "2026-11": 131
+     }
+    },
+    "obs": {
+     "2026": "Categorias de TI e facilities desde maio. Ganho acima do previsto em TI."
+    }
+   },
+   "resumo": {
+    "hmY": 2620800,
+    "hY": 3276,
+    "fteY": 2.0073529411764706,
+    "vplH": 7808097.023999999,
+    "vpl": 7065383.424,
+    "liquido": true,
+    "nAlav": 2,
+    "nMem": 2,
+    "realHm": 588200,
+    "projHm": 687960,
+    "realH": 696,
+    "projH": 859.95,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2026-01-15T13:58:00.000Z",
+   "atualizadoEm": "2026-12-03T14:21:00.000Z",
+   "autor": ""
+  },
+  "p_ex05": {
+   "nome": "Score de risco de fornecedores",
+   "timeId": "t_rt_dados",
+   "squadId": "s_compras",
+   "okr": "nao",
+   "mrm": "sim",
+   "mrmId": "40618",
+   "wave": "nao",
+   "waveId": "",
+   "desc": "Combina dados cadastrais, financeiros e de entrega para classificar o risco de cada fornecedor na homologação e na renovação.",
+   "params": {
+    "nome": "Score de risco de fornecedores",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     50,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 300000,
+    "opex": 90000,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90nj8w7b",
+      "nome": "Perda com fornecedor inadimplente evitada",
+      "mem": "1.800 contratos ativos com valor médio de R$ 85 mil. Histórico de 2,5% com interrupção por problema financeiro do fornecedor; perda média de 40% do contrato.",
+      "met": "vol",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Acompanhar fornecedores sinalizados e comparar a taxa de problema com os não sinalizados.",
+      "vs": {
+       "base": {
+        "vol": 1800,
+        "tick": 85000,
+        "inc": 2.5,
+        "sev": 40,
+        "cap": 55,
+        "atr": 70
+       },
+       "cons": {
+        "vol": 1800,
+        "tick": 85000,
+        "inc": 2.5,
+        "sev": 40,
+        "cap": 38.5,
+        "atr": 70
+       },
+       "otim": {
+        "vol": 1800,
+        "tick": 85000,
+        "inc": 2.5,
+        "sev": 40,
+        "cap": 68.75,
+        "atr": 70
+       }
+      },
+      "v": {
+       "vol": 1800,
+       "tick": 85000,
+       "inc": 2.5,
+       "sev": 40,
+       "cap": 55,
+       "atr": 70
+      }
+     },
+     {
+      "id": "lmxe4o90nwa4tx",
+      "nome": "Horas de due diligence",
+      "mem": "Apontamento de 2025 do time de cadastro: 6.200 horas em due diligence. O score dispensa a análise completa nos fornecedores de baixo risco.",
+      "met": "hdir",
+      "per": "ano",
+      "origem": "med",
+      "a0": null,
+      "valid": "Apontamento mensal de horas do time de cadastro.",
+      "vs": {
+       "base": {
+        "h": 6200,
+        "cap": 45,
+        "atr": 100
+       },
+       "cons": {
+        "h": 6200,
+        "cap": 31.5,
+        "atr": 100
+       },
+       "otim": {
+        "h": 6200,
+        "cap": 56.25,
+        "atr": 100
+       }
+      },
+      "v": {
+       "h": 6200,
+       "cap": 45,
+       "atr": 100
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {},
+    "obs": {}
+   },
+   "resumo": {
+    "hmY": 589050,
+    "hY": 2790,
+    "fteY": 1.7095588235294117,
+    "vplH": 1348500.384,
+    "vpl": 806465.184,
+    "liquido": true,
+    "nAlav": 2,
+    "nMem": 2,
+    "realHm": 0,
+    "projHm": 0,
+    "realH": 0,
+    "projH": 0,
+    "ult": ""
+   },
+   "criadoEm": "2026-06-02T13:04:00.000Z",
+   "atualizadoEm": "2026-11-19T11:32:00.000Z",
+   "autor": ""
+  },
+  "p_ex06": {
+   "nome": "Conciliação automática de notas fiscais",
+   "timeId": "t_rt_dados",
+   "squadId": "s_compras",
+   "okr": "sim",
+   "mrm": "nao",
+   "mrmId": "",
+   "wave": "sim",
+   "waveId": "7699",
+   "desc": "Casa nota fiscal, pedido de compra e recebimento e só manda para análise humana o que não bate.",
+   "params": {
+    "nome": "Conciliação automática de notas fiscais",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2025,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 250000,
+    "opex": 60000,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90nykjep",
+      "nome": "Horas de conciliação manual",
+      "mem": "14 mil notas por mês conciliadas contra pedido e recebimento, 6 minutos cada. Com o casamento automático, 70% do tempo deixa de existir.",
+      "met": "tempo",
+      "per": "mes",
+      "origem": "med",
+      "a0": null,
+      "valid": "Fila de exceções do sistema: notas que ainda vão para análise manual.",
+      "vs": {
+       "base": {
+        "vol": 14000,
+        "min": 6,
+        "red": 70,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 14000,
+        "min": 6,
+        "red": 49,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 14000,
+        "min": 6,
+        "red": 87.5,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 14000,
+       "min": 6,
+       "red": 70,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90n5ydy7",
+      "nome": "Multas e juros por atraso evitados",
+      "mem": "Contas a pagar registrou R$ 1,4 MM de juros e multas por atraso de pagamento em 2024, quase todos por nota parada na conciliação.",
+      "met": "dir",
+      "per": "ano",
+      "origem": "med",
+      "a0": null,
+      "valid": "Relatório mensal de encargos por atraso do contas a pagar.",
+      "vs": {
+       "base": {
+        "val": 1400000,
+        "cap": 80,
+        "atr": 90
+       },
+       "cons": {
+        "val": 1400000,
+        "cap": 56,
+        "atr": 90
+       },
+       "otim": {
+        "val": 1400000,
+        "cap": 100,
+        "atr": 90
+       }
+      },
+      "v": {
+       "val": 1400000,
+       "cap": 80,
+       "atr": 90
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90nykjep": {
+      "2026-01": 589,
+      "2026-02": 669,
+      "2026-03": 736,
+      "2026-04": 724,
+      "2026-05": 709,
+      "2026-06": 716,
+      "2026-07": 926,
+      "2026-08": 924,
+      "2026-09": 825,
+      "2026-10": 998,
+      "2026-11": 1076
+     },
+     "lmxe4o90n5ydy7": {
+      "2026-01": 52500,
+      "2026-02": 56900,
+      "2026-03": 49700,
+      "2026-04": 62000,
+      "2026-05": 67600,
+      "2026-06": 83300,
+      "2026-07": 90700,
+      "2026-08": 78000,
+      "2026-09": 70600,
+      "2026-10": 73500,
+      "2026-11": 83900
+     }
+    },
+    "obs": {
+     "2025": "Entrou em produção em março.",
+     "2026": "Volume de notas cresceu 12%; ganho de horas acompanhou."
+    }
+   },
+   "resumo": {
+    "hmY": 1008000,
+    "hY": 11760,
+    "fteY": 7.205882352941177,
+    "vplH": 2710794.2399999998,
+    "vpl": 2299437.44,
+    "liquido": true,
+    "nAlav": 2,
+    "nMem": 2,
+    "realHm": 768700,
+    "projHm": 924000,
+    "realH": 8892,
+    "projH": 10780,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2024-12-09T13:17:00.000Z",
+   "atualizadoEm": "2026-12-02T09:37:00.000Z",
+   "autor": ""
+  },
+  "p_ex07": {
+   "nome": "Leitura inteligente de contratos com o IARA",
+   "timeId": "t_rt_dados",
+   "squadId": "s_contratos",
+   "okr": "sim",
+   "mrm": "sim",
+   "mrmId": "40733",
+   "wave": "sim",
+   "waveId": "7845",
+   "desc": "Usa o IARA para resumir contratos, extrair cláusulas de prazo, multa e reajuste e alimentar a base do jurídico.",
+   "params": {
+    "nome": "Leitura inteligente de contratos com o IARA",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     70,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 350000,
+    "opex": 180000,
+    "soma": "ambos",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90opklyy",
+      "nome": "Horas de leitura e extração de cláusulas",
+      "mem": "900 contratos e aditivos por mês. Leitura e preenchimento da ficha levam 55 minutos; com o resumo e as cláusulas extraídas pelo IARA, a revisão cai para cerca de 22 minutos.",
+      "met": "tempo",
+      "per": "mes",
+      "origem": "pre",
+      "a0": 30,
+      "valid": "Cronometrar a revisão de 40 contratos com e sem a extração.",
+      "vs": {
+       "base": {
+        "vol": 900,
+        "min": 55,
+        "red": 60,
+        "atr": 100
+       },
+       "cons": {
+        "vol": 900,
+        "min": 55,
+        "red": 42,
+        "atr": 100
+       },
+       "otim": {
+        "vol": 900,
+        "min": 55,
+        "red": 75,
+        "atr": 100
+       }
+      },
+      "v": {
+       "vol": 900,
+       "min": 55,
+       "red": 60,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90op7ko2",
+      "nome": "Multas contratuais evitadas",
+      "mem": "Jurídico estima R$ 2,1 MM por ano em multas e reajustes perdidos por cláusula não acompanhada.",
+      "met": "dir",
+      "per": "ano",
+      "origem": "pre",
+      "a0": 30,
+      "valid": "Registrar cada alerta de cláusula tratado e o valor envolvido.",
+      "vs": {
+       "base": {
+        "val": 2100000,
+        "cap": 40,
+        "atr": 60
+       },
+       "cons": {
+        "val": 2100000,
+        "cap": 28,
+        "atr": 60
+       },
+       "otim": {
+        "val": 2100000,
+        "cap": 50,
+        "atr": 60
+       }
+      },
+      "v": {
+       "val": 2100000,
+       "cap": 40,
+       "atr": 60
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90opklyy": {
+      "2026-09": 82,
+      "2026-10": 83,
+      "2026-11": 91
+     },
+     "lmxe4o90op7ko2": {
+      "2026-09": 5000,
+      "2026-10": 6600,
+      "2026-11": 7800
+     }
+    },
+    "obs": {
+     "2026": "Piloto com contratos de facilities desde setembro."
+    }
+   },
+   "resumo": {
+    "hmY": 504000,
+    "hY": 5940,
+    "fteY": 3.639705882352941,
+    "vplH": 1385637.1199999999,
+    "vpl": 3721648.282352942,
+    "liquido": true,
+    "nAlav": 2,
+    "nMem": 2,
+    "realHm": 19400,
+    "projHm": 37800,
+    "realH": 256,
+    "projH": 445.5,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2026-04-22T13:00:00.000Z",
+   "atualizadoEm": "2026-12-05T17:21:00.000Z",
+   "autor": ""
+  },
+  "p_ex08": {
+   "nome": "Monitor de vencimentos contratuais",
+   "timeId": "t_rt_dados",
+   "squadId": "s_contratos",
+   "okr": "nao",
+   "mrm": "nao",
+   "mrmId": "",
+   "wave": "nao",
+   "waveId": "",
+   "desc": "Avisa com 120 dias de antecedência os contratos que vão vencer ou renovar sozinhos, com o histórico de preço.",
+   "params": {
+    "nome": "Monitor de vencimentos contratuais",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2027,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 120000,
+    "opex": 40000,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90oha2tt",
+      "nome": "Renovações automáticas indesejadas evitadas",
+      "mem": "420 contratos vencem por ano. Em 15% deles a renovação automática acontece sem renegociação; renegociar a tempo reduz cerca de 30% do valor.",
+      "met": "vol",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Comparar valor renovado com e sem alerta antecipado.",
+      "vs": {
+       "base": {
+        "vol": 420,
+        "tick": 60000,
+        "inc": 15,
+        "sev": 30,
+        "cap": 70,
+        "atr": 80
+       },
+       "cons": {
+        "vol": 420,
+        "tick": 60000,
+        "inc": 15,
+        "sev": 30,
+        "cap": 49,
+        "atr": 80
+       },
+       "otim": {
+        "vol": 420,
+        "tick": 60000,
+        "inc": 15,
+        "sev": 30,
+        "cap": 87.5,
+        "atr": 80
+       }
+      },
+      "v": {
+       "vol": 420,
+       "tick": 60000,
+       "inc": 15,
+       "sev": 30,
+       "cap": 70,
+       "atr": 80
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {},
+    "obs": {}
+   },
+   "resumo": {
+    "hmY": 635040,
+    "hY": 0,
+    "fteY": 0,
+    "vplH": 1707800.3712000002,
+    "vpl": 1480229.1712000002,
+    "liquido": true,
+    "nAlav": 1,
+    "nMem": 1,
+    "realHm": 0,
+    "projHm": 0,
+    "realH": 0,
+    "projH": 0,
+    "ult": ""
+   },
+   "criadoEm": "2026-10-14T13:41:00.000Z",
+   "atualizadoEm": "2026-10-30T15:10:00.000Z",
+   "autor": ""
+  },
+  "p_ex09": {
+   "nome": "Monitor de qualidade de dados",
+   "timeId": "t_rt_dados",
+   "squadId": "s_dq",
+   "okr": "sim",
+   "mrm": "nao",
+   "mrmId": "",
+   "wave": "sim",
+   "waveId": "7612",
+   "desc": "Regras de qualidade automáticas nas tabelas críticas, com alerta ao dono do dado antes de o problema chegar aos relatórios.",
+   "params": {
+    "nome": "Monitor de qualidade de dados",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2025,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 200000,
+    "opex": 150000,
+    "soma": "ambos",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90o8ip73",
+      "nome": "Retrabalho por dado errado em relatórios",
+      "mem": "Levantamento com 6 áreas consumidoras: 9.500 horas por ano corrigindo e reprocessando relatórios por dado inconsistente.",
+      "met": "hdir",
+      "per": "ano",
+      "origem": "med",
+      "a0": null,
+      "valid": "Abertura de chamados de dado incorreto antes e depois do monitor.",
+      "vs": {
+       "base": {
+        "h": 9500,
+        "cap": 55,
+        "atr": 100
+       },
+       "cons": {
+        "h": 9500,
+        "cap": 38.5,
+        "atr": 100
+       },
+       "otim": {
+        "h": 9500,
+        "cap": 68.75,
+        "atr": 100
+       }
+      },
+      "v": {
+       "h": 9500,
+       "cap": 55,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90oc9mhj",
+      "nome": "Incidentes regulatórios evitados",
+      "mem": "Custo médio de reprocessar e reenviar arquivos regulatórios por erro de dado, estimado pela área de compliance.",
+      "met": "dir",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Registro de reenvios regulatórios por causa raiz.",
+      "vs": {
+       "base": {
+        "val": 1800000,
+        "cap": 35,
+        "atr": 50
+       },
+       "cons": {
+        "val": 1800000,
+        "cap": 24.5,
+        "atr": 50
+       },
+       "otim": {
+        "val": 1800000,
+        "cap": 43.75,
+        "atr": 50
+       }
+      },
+      "v": {
+       "val": 1800000,
+       "cap": 35,
+       "atr": 50
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90o8ip73": {
+      "2026-01": 208,
+      "2026-02": 254,
+      "2026-03": 252,
+      "2026-04": 329,
+      "2026-05": 367,
+      "2026-06": 364,
+      "2026-07": 414,
+      "2026-08": 326,
+      "2026-09": 439,
+      "2026-10": 331,
+      "2026-11": 379
+     },
+     "lmxe4o90oc9mhj": {
+      "2026-01": 10500,
+      "2026-02": 12400,
+      "2026-03": 15800,
+      "2026-04": 14800,
+      "2026-05": 22500,
+      "2026-06": 17600,
+      "2026-07": 22900,
+      "2026-08": 23100,
+      "2026-09": 25100,
+      "2026-10": 20900,
+      "2026-11": 21400
+     }
+    },
+    "obs": {
+     "2025": "Primeiras 40 tabelas críticas monitoradas.",
+     "2026": "Ampliado para 180 tabelas."
+    }
+   },
+   "resumo": {
+    "hmY": 315000,
+    "hY": 5225,
+    "fteY": 3.201593137254902,
+    "vplH": 847123.2,
+    "vpl": 2971372.9882352953,
+    "liquido": true,
+    "nAlav": 2,
+    "nMem": 2,
+    "realHm": 207000,
+    "projHm": 288750,
+    "realH": 3663,
+    "projH": 4789.583333333334,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2025-03-03T13:07:00.000Z",
+   "atualizadoEm": "2026-11-27T12:16:00.000Z",
+   "autor": ""
+  },
+  "p_ex10": {
+   "nome": "Catálogo e linhagem de dados",
+   "timeId": "t_rt_dados",
+   "squadId": "s_dq",
+   "okr": "nao",
+   "mrm": "nao",
+   "mrmId": "",
+   "wave": "nao",
+   "waveId": "",
+   "desc": "Catálogo com dono, definição e linhagem de cada tabela crítica, integrado ao lake.",
+   "params": {
+    "nome": "Catálogo e linhagem de dados",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     60,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 280000,
+    "opex": 110000,
+    "soma": "ambos",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90o3rr4i",
+      "nome": "Tempo para achar e entender um dado",
+      "mem": "Pesquisa com analistas: 1.500 buscas por mês por um dado, levando em média 1h30 entre achar a tabela e confirmar o significado.",
+      "met": "tempo",
+      "per": "mes",
+      "origem": "pre",
+      "a0": 20,
+      "valid": "Pesquisa trimestral com os analistas e logs de busca do catálogo.",
+      "vs": {
+       "base": {
+        "vol": 1500,
+        "min": 90,
+        "red": 40,
+        "atr": 80
+       },
+       "cons": {
+        "vol": 1500,
+        "min": 90,
+        "red": 28,
+        "atr": 80
+       },
+       "otim": {
+        "vol": 1500,
+        "min": 90,
+        "red": 50,
+        "atr": 80
+       }
+      },
+      "v": {
+       "vol": 1500,
+       "min": 90,
+       "red": 40,
+       "atr": 80
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {},
+    "obs": {}
+   },
+   "resumo": {
+    "hmY": 0,
+    "hY": 8640,
+    "fteY": 5.294117647058823,
+    "vplH": 0,
+    "vpl": 3733315.162352942,
+    "liquido": true,
+    "nAlav": 1,
+    "nMem": 1,
+    "realHm": 0,
+    "projHm": 0,
+    "realH": 0,
+    "projH": 0,
+    "ult": ""
+   },
+   "criadoEm": "2026-07-08T13:06:00.000Z",
+   "atualizadoEm": "2026-11-12T10:08:00.000Z",
+   "autor": ""
+  },
+  "p_ex11": {
+   "nome": "Previsão de consumo de energia das agências",
+   "timeId": "t_rt_dados",
+   "squadId": "s_facilities",
+   "okr": "sim",
+   "mrm": "sim",
+   "mrmId": "40829",
+   "wave": "sim",
+   "waveId": "7903",
+   "desc": "Prevê o consumo de cada agência e sugere o contrato de demanda e a programação da climatização.",
+   "params": {
+    "nome": "Previsão de consumo de energia das agências",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2026,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 260000,
+    "opex": 70000,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90oh0d75",
+      "nome": "Economia na conta de energia",
+      "mem": "Conta anual de energia das agências de R$ 95 MM. Backtest com 120 agências mostrou 4,5% de economia ajustando contrato de demanda e horário de climatização.",
+      "met": "exp",
+      "per": "ano",
+      "origem": "bt",
+      "a0": 40,
+      "valid": "Comparar consumo das agências do piloto com um grupo de controle de perfil parecido.",
+      "vs": {
+       "base": {
+        "base": 95000000,
+        "inc": 100,
+        "sev": 100,
+        "cap": 4.5,
+        "atr": 70
+       },
+       "cons": {
+        "base": 95000000,
+        "inc": 100,
+        "sev": 100,
+        "cap": 3.15,
+        "atr": 70
+       },
+       "otim": {
+        "base": 95000000,
+        "inc": 100,
+        "sev": 100,
+        "cap": 5.625,
+        "atr": 70
+       }
+      },
+      "v": {
+       "base": 95000000,
+       "inc": 100,
+       "sev": 100,
+       "cap": 4.5,
+       "atr": 70
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {
+     "lmxe4o90oh0d75": {
+      "2026-07": 44100,
+      "2026-08": 67700,
+      "2026-09": 69400,
+      "2026-10": 64300,
+      "2026-11": 79900
+     }
+    },
+    "obs": {
+     "2026": "Piloto em 120 agências desde julho."
+    }
+   },
+   "resumo": {
+    "hmY": 2992500,
+    "hY": 0,
+    "fteY": 0,
+    "vplH": 9244670.4,
+    "vpl": 8796420.8,
+    "liquido": true,
+    "nAlav": 1,
+    "nMem": 1,
+    "realHm": 325400,
+    "projHm": 498750,
+    "realH": 0,
+    "projH": 0,
+    "ult": "2026-11"
+   },
+   "criadoEm": "2026-02-25T13:14:00.000Z",
+   "atualizadoEm": "2026-12-06T19:55:00.000Z",
+   "autor": ""
+  },
+  "p_ex12": {
+   "nome": "Rotas de manutenção preventiva",
+   "timeId": "t_rt_dados",
+   "squadId": "s_facilities",
+   "okr": "nao",
+   "mrm": "nao",
+   "mrmId": "",
+   "wave": "sim",
+   "waveId": "7955",
+   "desc": "Agrupa as manutenções preventivas por região e janela de atendimento e monta a rota de cada técnico.",
+   "params": {
+    "nome": "Rotas de manutenção preventiva",
+    "view": "sv",
+    "cen": "base",
+    "ano0": 2027,
+    "anos": 5,
+    "taxa": 25,
+    "cresc": 0,
+    "ramp": [
+     0,
+     100,
+     100,
+     100,
+     100,
+     100
+    ],
+    "capex": 150000,
+    "opex": 50000,
+    "soma": "hard",
+    "conv": 100,
+    "fc": 0.7,
+    "fo": 1.25,
+    "pes": {
+     "modo": "sal",
+     "sal": 12000,
+     "enc": 2.2,
+     "mc": 12,
+     "hd": 8,
+     "dm": 20,
+     "mt": 12,
+     "prod": 85,
+     "ch": 150
+    },
+    "alav": [
+     {
+      "id": "lmxe4o90ot44n7",
+      "nome": "Visitas a mais por técnico",
+      "mem": "24 técnicos fazem 110 visitas preventivas por mês. Com rotas otimizadas, a simulação indica 145 visitas com a mesma equipe.",
+      "met": "cap",
+      "per": "mes",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Visitas concluídas por técnico por mês, antes e depois.",
+      "vs": {
+       "base": {
+        "antes": 110,
+        "depois": 145,
+        "pes": 24,
+        "uso": 80,
+        "atr": 100
+       },
+       "cons": {
+        "antes": 110,
+        "depois": 134.5,
+        "pes": 24,
+        "uso": 80,
+        "atr": 100
+       },
+       "otim": {
+        "antes": 110,
+        "depois": 153.75,
+        "pes": 24,
+        "uso": 80,
+        "atr": 100
+       }
+      },
+      "v": {
+       "antes": 110,
+       "depois": 145,
+       "pes": 24,
+       "uso": 80,
+       "atr": 100
+      }
+     },
+     {
+      "id": "lmxe4o90oyhg2i",
+      "nome": "Deslocamento evitado",
+      "mem": "Gasto anual de R$ 380 mil com combustível e reembolso de deslocamento dos técnicos.",
+      "met": "dir",
+      "per": "ano",
+      "origem": "pre",
+      "a0": null,
+      "valid": "Relatório de reembolso de quilometragem.",
+      "vs": {
+       "base": {
+        "val": 380000,
+        "cap": 70,
+        "atr": 100
+       },
+       "cons": {
+        "val": 380000,
+        "cap": 49,
+        "atr": 100
+       },
+       "otim": {
+        "val": 380000,
+        "cap": 87.5,
+        "atr": 100
+       }
+      },
+      "v": {
+       "val": 380000,
+       "cap": 70,
+       "atr": 100
+      }
+     }
+    ]
+   },
+   "real": {
+    "lanc": {},
+    "obs": {}
+   },
+   "resumo": {
+    "hmY": 266000,
+    "hY": 9970.036363636364,
+    "fteY": 6.109090909090909,
+    "vplH": 715348.48,
+    "vpl": 430884.48,
+    "liquido": true,
+    "nAlav": 2,
+    "nMem": 2,
+    "realHm": 0,
+    "projHm": 0,
+    "realH": 0,
+    "projH": 0,
+    "ult": ""
+   },
+   "criadoEm": "2026-11-03T13:47:00.000Z",
+   "atualizadoEm": "2026-11-20T16:39:00.000Z",
+   "autor": ""
+  }
+ }
+}
