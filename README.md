@@ -6,7 +6,7 @@ Sistema para valorar os projetos de dados do Itaú Unibanco. Ele registra o valo
 
 É uma página HTML única. Ela abre no Claude, num site do SharePoint ou direto do computador, e guarda os dados no banco disponível em cada caso.
 
-> Versão de dezembro de 2026.
+> Versão de 11 de dezembro de 2026.
 
 ---
 
@@ -61,6 +61,12 @@ No celular (largura menor que 760 px), a barra lateral vira um menu aberto pelo 
   - realizado acumulado, com o % do projetado no mesmo período.
 - Os 4 projetos atualizados mais recentemente.
 - Atalhos para o portfólio, para criar um projeto e para as configurações.
+- **Portfólio ranqueado**, logo abaixo (botão "Ver portfólio ranqueado ↓"), no estilo do slide de ranking do deck DataCraft:
+  - **Ranquear por:** Hard money (R$ por ano), Soft money (FTE por ano) ou Hard + soft. Neste último, o índice vai de 0 a 100: metade vem do hard money e metade do FTE, cada um relativo ao maior projeto do portfólio.
+  - **Ranking:** posição colorida pela squad, hard money, FTE, VPL, realizado e a barra do critério escolhido. Nos modos hard e soft, a última coluna mostra a parte do total do portfólio.
+  - **Matriz hard × soft money:** eixos em escala logarítmica, quadrantes cortados na mediana (Valor duplo, Foco em hard money, Foco em soft money, A evoluir) e o número de cada ponto igual à posição no ranking.
+  - **Filtros:** por squad e por quadrante (clicando nos cartões de baixo), que apagam o que fica de fora.
+  - **Clique num projeto:** abre o resumo com o botão Abrir projeto.
 
 ### Portfólio
 - **Totais** do portfólio ou do filtro escolhido.
@@ -70,6 +76,9 @@ No celular (largura menor que 760 px), a barra lateral vira um menu aberto pelo 
   - ✎ renomeia e × exclui;
   - não é possível excluir um RT ou squad que ainda tenha projetos.
 - **Lista de projetos:** cada linha mostra os selos de governança (OKR, MRM, Wave), o hard money por ano, a capacidade, o VPL e o realizado com barra de %. Também mostra a data de atualização quando a tela é larga.
+- **Ordenação:** clique no título de qualquer coluna (Projeto, Governança, Hard/ano, Capacidade, VPL, Realizado, Atualizado). Clicar de novo inverte a ordem.
+- **Filtros:** OKR, MRM e Wave ID (Sim, Não, Não informado), Governança (com pendência ou completa) e Realizado (com ou sem lançamentos), com contador "x de y projetos" e Limpar filtros.
+- **Maximizar (⤢):** abre a tabela ocupando a tela, com todas as colunas, incluindo Horas/ano e Memória (alavancas com memória de cálculo). Esc ou o mesmo botão restauram.
 - **Ações:** Abrir, Duplicar (copia só o projetado) e Excluir.
 - **Busca:** por nome, RT, squad, ID do MRM ou Wave ID.
 - **"+ Novo projeto":** pede nome, RT, squad e o ponto de partida. As opções são em branco, projeto exemplo ou um dos modelos: Verificador Inteligente, Atest.AI e PCP + PO.
@@ -111,8 +120,8 @@ A tela é protegida (veja [Acesso às configurações](#acesso-às-configuraçõ
   - Troca entre as listas e o navegador.
   - Cópia dos dados do navegador para as listas.
   - Download do HTML para publicar no SharePoint.
-- **Acesso**
-  - E-mails de administradores (SharePoint).
+- **Acesso e permissões**
+  - E-mails de administradores e de editores (SharePoint).
   - Troca de usuário e senha.
   - Botão Bloquear.
 
@@ -177,6 +186,7 @@ Os modelos reproduzem os números dos decks originais. O VPL do Verificador Inte
 | `versoes` | Versões salvas de cada projeto |
 | `config` | Usuário e senha das configurações (hash) |
 | `admins` | E-mails de administradores (SharePoint) |
+| `editores` | E-mails de editores (SharePoint) |
 
 ### Listas do SharePoint
 O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o prefixo configurável `ValorDados`:
@@ -188,6 +198,7 @@ O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o p
 | `ValorDados_Projetos` | Projetado, realizado e governança |
 | `ValorDados_Versoes` | Versões salvas dos projetos |
 | `ValorDados_Admins` | E-mails que abrem as configurações sem senha |
+| `ValorDados_Editores` | E-mails que podem criar e editar projetos |
 | `ValorDados_Config` | Usuário e senha das configurações |
 
 - **Colunas que guardam o registro:**
@@ -199,6 +210,21 @@ O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o p
 - **Permissão:** para criar as listas, é preciso ser proprietário do site ou ter a permissão Gerenciar listas.
 
 ---
+
+## Papéis: administrador, editor e leitor
+
+No SharePoint, **todo mundo entra como leitor**. O papel de cada pessoa vem das listas:
+
+| Papel | Quem | O que pode |
+|---|---|---|
+| Administrador | E-mail em `ValorDados_Admins`, ou quem entrou nas configurações com usuário e senha (até fechar a aba) | Tudo, inclusive as configurações |
+| Editor | E-mail em `ValorDados_Editores` | Criar e editar RTs, squads e projetos (projetado e realizado) |
+| Leitor | Todos os demais | Ver o portfólio, o ranking, os projetos e baixar o PDF |
+
+- **Modo leitura:** o sistema avisa uma vez, mostra "Somente leitura" no cabeçalho, esconde os botões de criar, duplicar e excluir, deixa os campos dos projetos só para leitura e não grava nada.
+- **Editores:** são incluídos e removidos em **Configurações › Acesso e permissões**, com confirmação.
+- **Fora do SharePoint:** no Claude, quem edita é definido no menu Compartilhar (Contributor ou acima). Num arquivo aberto no computador, quem abre edita.
+- **Permissões do site:** o modo leitura é uma regra da tela. Para impedir de fato a gravação, ajuste também as permissões das listas: leitura para todos e edição só para editores e administradores.
 
 ## Acesso às configurações
 
@@ -233,7 +259,7 @@ Mudanças em informações já registradas abrem uma janela com **antes e depois
 | Realizado | Corrigir ou apagar um mês que já tinha valor |
 | Versões | Substituir o projeto aberto por uma versão ou arquivo; excluir uma versão |
 | Portfólio | Excluir um projeto, RT ou squad |
-| Configurações | Importar JSON; trocar de banco; copiar dados para as listas; trocar usuário e senha; adicionar ou remover administradores |
+| Configurações | Importar JSON; trocar de banco; copiar dados para as listas; trocar usuário e senha; adicionar ou remover administradores e editores |
 
 O primeiro preenchimento de um campo vazio e os ajustes do dia a dia (valores, textos, outras premissas) salvam direto, sem confirmação.
 
@@ -321,6 +347,9 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 | `cfm_t.py` | Confirmações de alteração |
 | `t2.py` | Tours, PDF e celular |
 | `shell_t.py` | Barra lateral, busca rápida, menu do usuário, celular |
+| `tbl_t.py` | Ordenação, filtros e tabela maximizada |
+| `sprole_t.py` | Papéis no SharePoint: leitor por padrão, editor incluído pelo administrador |
+| `rk_t.py` | Portfólio ranqueado: modos hard, soft e hard + soft, filtros e resumo |
 
 ---
 
@@ -347,3 +376,4 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 | 07/12/2026 | Portfólio de RTs, squads e projetos; ficha com OKR, MRM e Wave ID; memória de cálculo por alavanca; realizado mensal; salvamento automático |
 | 08/12/2026 | Capa do sistema, menu, foto do usuário, configurações com listas do SharePoint, exemplo com 12 projetos |
 | 09/12/2026 | Confirmação de alterações importantes; acesso às configurações por lista de administradores ou usuário e senha; visual de aplicação com barra lateral, trilha, busca rápida e avisos |
+| 11/12/2026 | Ordenação, filtros e tabela maximizada no portfólio; papéis de leitor, editor e administrador no SharePoint; portfólio ranqueado por hard, soft ou hard + soft money na tela inicial |
