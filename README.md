@@ -36,7 +36,7 @@ Sistema para valorar os projetos de dados do Itaú Unibanco. Ele registra o valo
 | **SharePoint** (arquivo `.aspx` no site) | Listas do site | Todos com acesso às listas |
 | **Arquivo aberto no computador** | `localStorage` do navegador | Só aquele navegador |
 
-O modo em uso aparece no cabeçalho, no rodapé da barra lateral e em **Configurações › Banco de dados**.
+O modo em uso aparece no rodapé da barra lateral e em **Configurações › Banco de dados**.
 
 ---
 
@@ -44,9 +44,15 @@ O modo em uso aparece no cabeçalho, no rodapé da barra lateral e em **Configur
 
 A navegação segue o padrão de uma aplicação web:
 
-- **Barra lateral fixa:** pode ser recolhida só com ícones, e se recolhe sozinha em telas com menos de 1440 px de largura.
-- **Cabeçalho com trilha de navegação clicável**, por exemplo *Portfólio / RT de Dados / Squad Obras / Verificador / Alavancas*.
+- **Barra lateral fixa,** em três grupos:
+  - **Geral:** Início, Portfólio e Novo projeto;
+  - **Analytics:** Gestão de valor e Portfólio ranqueado;
+  - **Sistema:** Configurações.
+
+  Ela pode ser recolhida só com ícones, e se recolhe sozinha em telas com menos de 1440 px de largura.
+- **Cabeçalho com trilha de navegação clicável**, por exemplo *Portfólio / RT de Dados / Gerência de Engenharia / Squad Obras / Verificador / Alavancas*.
 - **Busca rápida** (`Ctrl+K`).
+- **Rolagem:** trocar de tela pela barra lateral, pela trilha ou pela busca volta sempre ao topo da página.
 - **Menu do usuário.**
 - **Avisos no canto da tela:** confirmam exclusões, importações, login e erros de salvamento.
 
@@ -55,33 +61,42 @@ No celular (largura menor que 760 px), a barra lateral vira um menu aberto pelo 
 ### Início
 - Saudação com o nome e a foto do usuário.
 - Visão geral do portfólio:
-  - número de projetos, RTs e squads;
+  - número de projetos, RTs, gerências e squads;
   - hard money projetado por ano;
   - capacidade em FTE;
   - realizado acumulado, com o % do projetado no mesmo período.
 - Os 4 projetos atualizados mais recentemente.
 - Atalhos para o portfólio, para criar um projeto e para as configurações.
 - **Portfólio ranqueado**, logo abaixo (botão "Ver portfólio ranqueado ↓"), no estilo do slide de ranking do deck DataCraft:
-  - **Ranquear por:** Hard money (R$ por ano), Soft money (FTE por ano) ou Hard + soft. Neste último, o índice vai de 0 a 100: metade vem do hard money e metade do FTE, cada um relativo ao maior projeto do portfólio.
+  - **Ranquear por:** Hard money (R$ por ano), Soft money (FTE por ano) ou Hard + soft. Neste último, o índice vai de 0 a 100: metade vem do hard money e metade do FTE, cada um relativo ao maior projeto do portfólio. O botão **i** ao lado de "Índice" explica a conta com o 1º projeto do ranking atual como exemplo. A coluna Realizado também tem o seu **i**: ela mostra quanto do hard money previsto já foi realizado.
   - **Ranking:** posição colorida pela squad, hard money, FTE, VPL, realizado e a barra do critério escolhido. Nos modos hard e soft, a última coluna mostra a parte do total do portfólio.
   - **Matriz hard × soft money:** eixos em escala logarítmica, quadrantes cortados na mediana (Valor duplo, Foco em hard money, Foco em soft money, A evoluir) e o número de cada ponto igual à posição no ranking.
-  - **Filtros:** por squad e por quadrante (clicando nos cartões de baixo), que apagam o que fica de fora.
+  - **Base:** os projetos cadastrados no portfólio, atualizados na hora em que um projeto é criado, editado ou excluído.
+  - **Filtros por RT, gerência e squad:** refazem o ranking, a matriz e as medianas só com os projetos selecionados (as opções mostram quantos projetos cada um tem). Os cartões dos quadrantes apagam o que fica de fora, sem tirar do ranking.
   - **Clique num projeto:** abre o resumo com o botão Abrir projeto.
 
 ### Portfólio
 - **Totais** do portfólio ou do filtro escolhido.
-- **RTs e squads:**
-  - "+ RT" cadastra um RT, e o "+" ao lado do RT cria uma squad;
-  - clicar num RT ou numa squad filtra a lista;
-  - ✎ renomeia e × exclui;
-  - não é possível excluir um RT ou squad que ainda tenha projetos.
-- **Lista de projetos:** cada linha mostra os selos de governança (OKR, MRM, Wave), o hard money por ano, a capacidade, o VPL e o realizado com barra de %. Também mostra a data de atualização quando a tela é larga.
-- **Ordenação:** clique no título de qualquer coluna (Projeto, Governança, Hard/ano, Capacidade, VPL, Realizado, Atualizado). Clicar de novo inverte a ordem.
-- **Filtros:** OKR, MRM e Wave ID (Sim, Não, Não informado), Governança (com pendência ou completa) e Realizado (com ou sem lançamentos), com contador "x de y projetos" e Limpar filtros.
+- **Organização (RT › gerência › squad):**
+  - "+ RT" cadastra um RT;
+  - o "+" ao lado de um RT cria uma **gerência** ou uma **squad** (há uma chave Gerência | Squad no formulário);
+  - o "+" ao lado de uma gerência cria uma squad dentro dela;
+  - a gerência é **opcional**: uma squad pode ficar direto no RT, e quem não usa gerência continua vendo RT › squad;
+  - clicar em qualquer nível filtra a lista;
+  - ✎ renomeia (e, numa squad, troca o RT e a gerência dela) e × exclui;
+  - não é possível excluir um RT, gerência ou squad que ainda tenha squads ou projetos.
+- **Lista de projetos:** cada linha mostra o **status** (selo colorido) e o **ponto focal**, os selos de governança (OKR, MRM, Wave), o hard money por ano, a capacidade, o VPL e o realizado com barra de %. Também mostra a data de atualização quando a tela é larga.
+- **Ordenação:** clique no título de qualquer coluna (Projeto, Status, Governança, Hard/ano, Capacidade, VPL, Realizado, Atualizado). Clicar de novo inverte a ordem.
+- **Filtros:** **Status**, **Ponto focal** (lista das pessoas já cadastradas, mais "Sem ponto focal"), OKR, MRM e Wave ID (Sim, Não, Não informado), Governança (com pendência ou completa) e Realizado (com ou sem lançamentos), com contador "x de y projetos" e Limpar filtros.
 - **Maximizar (⤢):** abre a tabela ocupando a tela, com todas as colunas, incluindo Horas/ano e Memória (alavancas com memória de cálculo). Esc ou o mesmo botão restauram.
 - **Ações:** Abrir, Duplicar (copia só o projetado) e Excluir.
-- **Busca:** por nome, RT, squad, ID do MRM ou Wave ID.
-- **"+ Novo projeto":** pede nome, RT, squad e o ponto de partida. As opções são em branco, projeto exemplo ou um dos modelos: Verificador Inteligente, Atest.AI e PCP + PO.
+- **Busca:** por nome, RT, gerência, squad, ponto focal, status, ID do MRM ou Wave ID.
+- **"+ Novo projeto":** pede nome, RT, gerência, squad, status (padrão Backlog), ponto focal e o ponto de partida. As opções são em branco, projeto exemplo ou um dos modelos: Verificador Inteligente, Atest.AI e PCP + PO.
+
+### Status e ponto focal
+- **Status** de cada projeto: Backlog, Em desenvolvimento, Em piloto, Gerando valor, Pausado ou Encerrado. Escolhido na ficha (ou no novo projeto) e mostrado como selo colorido na tabela, no resumo do ranking e na busca rápida.
+- **Ponto focal:** nome, e-mail ou "Nome <email>". O campo sugere quem já é ponto focal em outros projetos e, no SharePoint, as pessoas do diretório. O filtro agrupa pelo e-mail quando ele existe; senão, pelo nome.
+- Os dois entram no checklist de preenchimento da ficha.
 
 ### Projeto (10 seções)
 Dentro de um projeto, o conteúdo aparece como um deck de 10 slides. A navegação é pela barra lateral, pelo paginador ou pelas setas do teclado. Tudo se salva sozinho cerca de 1 segundo depois de cada alteração, e o status aparece no cabeçalho.
@@ -89,7 +104,7 @@ Dentro de um projeto, o conteúdo aparece como um deck de 10 slides. A navegaç�
 | # | Seção | O que tem |
 |---|---|---|
 | 1 | Capa | Nome do projeto, roteiro das seções e números principais |
-| 2 | Ficha | Nome, RT, squad, objetivo, governança e checklist do que falta preencher |
+| 2 | Ficha | Nome, RT, gerência, squad, status, ponto focal, objetivo, governança e checklist do que falta preencher |
 | 3 | Régua | Como o valor é classificado: hard money, soft money e o que não entra na conta |
 | 4 | Alavancas | Calculadora de cada alavanca, por cenário, com memória de cálculo e painel de FTE ao vivo |
 | 5 | Premissas | Ano 0, horizonte, taxa de desconto, crescimento, rampa de captura, custos e conversão de soft money |
@@ -103,6 +118,34 @@ Nos slides 6, 7 e 8 dá para escolher qual cenário os números mostram. O padr�
 
 Cada slide tem um **tour guiado** e botões **i** com explicações. O tour das Alavancas abre sozinho na primeira visita; os demais ficam no botão Tour.
 
+### Analytics (Gestão de valor)
+Tela no menu lateral que consolida os resultados dos projetos cadastrados, no cenário base.
+
+O botão **Tour**, no canto superior direito, faz um passo a passo em 6 etapas: filtros, cartões do ano, composição do portfólio e os dois gráficos de previsto × realizado.
+
+- **Parâmetros:**
+  - **Ano.**
+  - **RT**, **gerência** e **squad**, como filtros (o filtro de gerência só aparece quando há gerências cadastradas).
+  - **Agrupar por:** projeto, squad, gerência ou RT. Clicar numa linha desce um nível: RT → gerências (ou squads, se o RT não tiver gerência) → squads → projetos.
+  - **Mostrar:** os 6 maiores, os 10 maiores ou todos. O restante é somado em "Demais".
+  - **Previsto:** ano inteiro, ou proporcional ao YTD (de janeiro até o último mês com lançamento), para comparar períodos iguais.
+- **Benefício financeiro / ano:** hard money previsto no ano, com o número de cases, ao lado do realizado YTD, também com o número de cases.
+- **Horas desoneradas / ano:** o mesmo para as horas (soft money).
+- **Composição do portfólio:** em que estágio está a valoração de cada projeto, olhando o valor em regime da sua calculadora. São três cartões:
+  - **Geram hard money:** quantos cases, quanto R$ e quantas horas por ano somam;
+  - **Só soft money:** quantos cases, quantas horas e o equivalente em FTE;
+  - **Em valoração:** projetos ainda sem valor calculado.
+
+  Embaixo aparece quantos cases já têm realizado lançado no ano. Clicar num cartão filtra a tela inteira por aquele tipo.
+- **Previsto × realizado YTD:** dois gráficos, um em R$ e outro em horas. Cada linha (projeto, squad ou RT) mostra a barra do previsto, a do realizado e o % atingido: verde a partir de 100%, vermelho abaixo de 60%. A linha de Total fecha o gráfico.
+- **Clicar numa linha:**
+  - num projeto, abre o resumo dele;
+  - numa squad, mostra os projetos dela;
+  - num RT, mostra as squads dele.
+- **Como os números são calculados:**
+  - o previsto do ano é o projetado do projeto naquele ano-calendário (respeitando o ano 0 e a rampa de cada um);
+  - o realizado YTD soma os lançamentos do ano: alavancas de hard money em R$ e alavancas de soft money em horas.
+
 ### Configurações
 A tela é protegida (veja [Acesso às configurações](#acesso-às-configurações)) e dividida em quatro abas:
 
@@ -112,8 +155,10 @@ A tela é protegida (veja [Acesso às configurações](#acesso-às-configuraçõ
 - **Preferências**
   - Abrir o sistema no Início ou no Portfólio.
   - Tema claro ou escuro.
+  - Zoom da interface: Automático (padrão), 80%, 90%, 100% ou 110%.
   - Mostrar os tours de novo.
   - Exportar ou importar o portfólio inteiro em JSON.
+  - Importar projetos de uma planilha Excel ou CSV, com mapeamento de colunas (veja [Importar, exportar e versões](#importar-exportar-e-versões)).
 - **Banco de dados**
   - Modo em uso.
   - Criação e verificação das listas do SharePoint.
@@ -181,8 +226,9 @@ Os modelos reproduzem os números dos decks originais. O VPL do Verificador Inte
 | Coleção | Conteúdo |
 |---|---|
 | `times` | RTs (o nome interno foi mantido por compatibilidade) |
-| `squads` | Squads e o RT de cada uma |
-| `projetos` | Ficha, projetado (`params`), realizado (`real`) e um `resumo` com os números para a lista |
+| `gerencias` | Gerências e o RT de cada uma (opcional) |
+| `squads` | Squads, o RT e a gerência de cada uma (`gerenciaId`, opcional) |
+| `projetos` | Ficha (inclui `gerenciaId`, `status` e `focal`), projetado (`params`), realizado (`real`) e um `resumo` com os números para a lista |
 | `versoes` | Versões salvas de cada projeto |
 | `config` | Usuário e senha das configurações (hash) |
 | `admins` | E-mails de administradores (SharePoint) |
@@ -194,6 +240,7 @@ O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o p
 | Lista | Guarda |
 |---|---|
 | `ValorDados_RTs` | RTs cadastrados |
+| `ValorDados_Gerencias` | Gerências de cada RT |
 | `ValorDados_Squads` | Squads de cada RT |
 | `ValorDados_Projetos` | Projetado, realizado e governança |
 | `ValorDados_Versoes` | Versões salvas dos projetos |
@@ -205,11 +252,21 @@ O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o p
   - `DocId` é o ID do registro e é indexada;
   - `Dados` a `Dados4` guardam o registro completo em JSON, dividido em partes de até 60 mil caracteres;
   - essas colunas **não devem ser alteradas à mão**.
-- **Colunas legíveis na lista de projetos:** RT, Squad, OKR, MRM, ID do MRM, Wave, Wave ID, Hard money por ano, Horas por ano, FTE, VPL e Realizado acumulado. Servem para filtros, exportação e Power BI, e são regravadas a cada salvamento.
+- **Colunas legíveis na lista de projetos:** RT, Gerência, Squad, Status, Ponto focal, OKR, MRM, ID do MRM, Wave, Wave ID, Hard money por ano, Horas por ano, FTE, VPL e Realizado acumulado. Servem para filtros, exportação e Power BI, e são regravadas a cada salvamento.
+- **Sites criados antes da gerência:** continuam funcionando. O sistema só grava nas colunas que existem; para usar gerências e ver Status/Ponto focal na lista, um administrador clica em **Conferir e completar as listas** (Configurações › Banco de dados), que cria a lista `ValorDados_Gerencias` e as colunas novas.
 - **Atualização:** o sistema relê as listas a cada 30 segundos enquanto a aba está aberta.
 - **Permissão:** para criar as listas, é preciso ser proprietário do site ou ter a permissão Gerenciar listas.
 
 ---
+
+## Ajuda dentro do sistema
+
+Os botões **i** abrem caixas de explicação, e passar o mouse sobre controles mostra dicas curtas. Eles cobrem:
+- os slides do projeto;
+- a lista de projetos (ordenar, filtrar, maximizar);
+- a visão geral do Início, o ranking e a matriz hard × soft;
+- o analytics: como ler a tela, previsto e realizado, composição e previsto × realizado;
+- as abas de Configurações: perfil, preferências, banco de dados, acesso e permissões.
 
 ## Papéis: administrador, editor e leitor
 
@@ -240,7 +297,8 @@ A tela de Configurações só abre para administradores:
 Outras regras:
 - **Duração do acesso:** depois do login, vale até fechar a aba ou clicar em **Bloquear**.
 - **Tentativas erradas:** depois de 5, o login espera 30 segundos.
-- **Senha:** é guardada como hash SHA-256, não em texto.
+- **Senha:** é guardada como hash SHA-256, não em texto. Todos os campos de senha têm o botão de olho para mostrar ou ocultar o que foi digitado.
+- **Busca de e-mails:** nos campos de administradores, editores e usuário, o sistema sugere pessoas enquanto você digita (a partir de 2 letras). No SharePoint, usa o seletor de pessoas do Microsoft 365, ou os usuários do site como alternativa. Fora dele, sugere só os e-mails já cadastrados.
 - **Onde ficam as credenciais:** na lista `ValorDados_Config` (SharePoint), no banco compartilhado (Claude) ou no navegador (modo local).
 
 > **Importante:** isso controla quem vê a tela de configurações, não quem acessa os dados. Como a página roda no navegador, alguém com conhecimento técnico consegue contornar o login. A proteção real dos dados é a permissão do site e das listas do SharePoint. Deixe `ValorDados_Config` e `ValorDados_Admins` editáveis só pelos administradores.
@@ -259,7 +317,7 @@ Mudanças em informações já registradas abrem uma janela com **antes e depois
 | Realizado | Corrigir ou apagar um mês que já tinha valor |
 | Versões | Substituir o projeto aberto por uma versão ou arquivo; excluir uma versão |
 | Portfólio | Excluir um projeto, RT ou squad |
-| Configurações | Importar JSON; trocar de banco; copiar dados para as listas; trocar usuário e senha; adicionar ou remover administradores e editores |
+| Configurações | Importar JSON ou Excel; trocar de banco; copiar dados para as listas; trocar usuário e senha; adicionar ou remover administradores e editores |
 
 O primeiro preenchimento de um campo vazio e os ajustes do dia a dia (valores, textos, outras premissas) salvam direto, sem confirmação.
 
@@ -278,11 +336,24 @@ O primeiro preenchimento de um campo vazio e os ajustes do dia a dia (valores, t
     "versao": 1,
     "exportadoEm": "2026-12-08T03:00:00.000Z",
     "times":    { "<id>": { "nome": "RT de Dados" } },
-    "squads":   { "<id>": { "nome": "Squad Obras", "timeId": "<id do RT>" } },
-    "projetos": { "<id>": { "nome": "…", "timeId": "…", "squadId": "…", "okr": "sim", "mrm": "sim", "mrmId": "40211", "wave": "sim", "waveId": "7781", "params": {}, "real": { "lanc": {}, "obs": {} }, "resumo": {} } }
+    "gerencias":{ "<id>": { "nome": "Gerência de Engenharia", "timeId": "<id do RT>" } },
+    "squads":   { "<id>": { "nome": "Squad Obras", "timeId": "<id do RT>", "gerenciaId": "<id da gerência ou vazio>" } },
+    "projetos": { "<id>": { "nome": "…", "timeId": "…", "gerenciaId": "…", "squadId": "…", "status": "valor", "focal": "Ana Ribeiro", "okr": "sim", "mrm": "sim", "mrmId": "40211", "wave": "sim", "waveId": "7781", "params": {}, "real": { "lanc": {}, "obs": {} }, "resumo": {} } }
   }
   ```
-- **Exemplo pronto:** `portfolio-exemplo.json` traz 1 RT, 5 squads e 12 projetos. Os números do Verificador, do Atest.AI e do PCP + PO são os reais dos decks; os outros projetos e todo o realizado são **fictícios**, só para demonstração. O arquivo é gerado por `gen_exemplo.js`.
+- **Planilha Excel ou CSV:** em Configurações › Preferências › Importar Excel.
+  - Aceita `.xlsx`, `.xls`, `.xlsm` e `.csv` (separado por `;`, `,` ou tabulação).
+  - Abre uma tabela de mapeamento: para cada campo do sistema você escolhe a coluna da planilha. O sistema já sugere o mapeamento pelos títulos, por exemplo "Release Train" → RT e "Benefício Financeiro/ano" → hard money.
+  - Também dá para escolher a aba, a linha dos títulos, o ano 0 padrão e o que fazer quando o projeto já existe.
+  - Campos: nome (obrigatório), RT, gerência, squad, status, ponto focal, descrição, OKR, ID do MRM, Wave ID, ano 0, hard money por ano, horas desoneradas por ano, investimento inicial, custo anual e memória de cálculo.
+  - RTs, gerências e squads que ainda não existem são criados pelo nome. O status aceita termos parecidos ("em produção" vira Gerando valor, "POC" vira Em piloto, "discovery" vira Backlog); o que não for reconhecido fica em branco e é avisado no resumo.
+  - **Projeto já existente** é o de mesmo nome no mesmo RT. Por padrão, só os campos da ficha que vêm preenchidos na planilha são atualizados; os demais campos, as alavancas e o realizado ficam como estão. As outras opções são criar um novo ou ignorar a linha.
+  - Em projeto novo, o hard money vira uma alavanca "valor em R$ já conhecido" e as horas viram uma alavanca "horas já conhecidas". Depois dá para detalhar na calculadora.
+  - Linhas sem nome são ignoradas. O realizado não vem da planilha: ele continua sendo lançado no projeto.
+  - Números aceitam formato brasileiro ou americano e sufixos como "1,5 MM" ou "800 mil".
+  - **Baixar modelo** gera uma planilha com os títulos já reconhecidos.
+  - O leitor de Excel (SheetJS) é carregado do cdnjs na primeira importação, como as bibliotecas do PDF. Sem acesso ao cdnjs, o `.csv` continua funcionando.
+- **Exemplo pronto:** `portfolio-exemplo.json` traz 1 RT, 2 gerências, 5 squads (uma delas direto no RT) e 12 projetos, com status e ponto focal (pessoas fictícias). Os números do Verificador, do Atest.AI e do PCP + PO são os reais dos decks; os outros projetos e todo o realizado são **fictícios**, só para demonstração. O arquivo é gerado por `gen_exemplo.js`.
 - **Versões de um projeto:**
   - **Salvar versão** guarda uma cópia do projetado;
   - **Importar** traz de volta uma versão ou um arquivo JSON de projeto. Isso substitui alavancas e premissas, mas mantém a ficha e o realizado.
@@ -350,6 +421,18 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 | `tbl_t.py` | Ordenação, filtros e tabela maximizada |
 | `sprole_t.py` | Papéis no SharePoint: leitor por padrão, editor incluído pelo administrador |
 | `rk_t.py` | Portfólio ranqueado: modos hard, soft e hard + soft, filtros e resumo |
+| `rkf_t.py` | Ranking filtrado por RT e squad |
+| `an_t.py` | Analytics: totais, ano, resumo do projeto, celular |
+| `info_t.py` | Menu em grupos, composição do portfólio e caixas de explicação |
+| `an2_t.py` | Analytics: previsto × realizado por projeto, squad e RT, base YTD, navegação por clique |
+| `ger_t.py` | Gerência: árvore, filtros, criação pela chave Gerência/Squad, novo projeto, ficha, status, ponto focal, ranking e analytics |
+| `xls2_t.py` | Excel com gerência, status e ponto focal; atualização que preserva a governança |
+| `spold_t.py` | SharePoint criado antes da gerência: gravação sem as colunas novas e criação da lista de gerências |
+| `xls_t.py` | Importar Excel: mapeamento automático, criação de RTs e squads, atualização de projeto existente, linha sem nome, modelo |
+| `z_t.py` | Zoom automático em telas de 1280 a 1920 px |
+| `rkal_t.py` | Alinhamento das colunas do portfólio ranqueado |
+| `rktour_t.py` | Explicação do índice e do realizado; tour da gestão de valor no computador e no celular |
+| `pp_t.py` | Mostrar senha e busca de e-mails no SharePoint (seletor de pessoas simulado) |
 
 ---
 
@@ -363,6 +446,7 @@ Os testes ponta a ponta usam Playwright com o Chrome:
   - cada registro comporta até cerca de 240 mil caracteres de JSON.
 - **Foto do Microsoft 365:** só aparece no SharePoint. No Claude, a foto vem da conta Claude, quando existir.
 - **Lançamentos órfãos:** os lançamentos de uma alavanca excluída ficam guardados no projeto, mas não aparecem mais.
+- **Zoom:** no automático, telas pequenas ou com zoom alto do navegador recebem uma interface menor (mínimo 72%). Se ficar pequeno demais, escolha um valor fixo em Preferências.
 - **Miniatura na galeria:** a página publicada no Claude não tem miniatura automática, porque usa banco de dados.
 
 ---
@@ -376,4 +460,7 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 | 07/12/2026 | Portfólio de RTs, squads e projetos; ficha com OKR, MRM e Wave ID; memória de cálculo por alavanca; realizado mensal; salvamento automático |
 | 08/12/2026 | Capa do sistema, menu, foto do usuário, configurações com listas do SharePoint, exemplo com 12 projetos |
 | 09/12/2026 | Confirmação de alterações importantes; acesso às configurações por lista de administradores ou usuário e senha; visual de aplicação com barra lateral, trilha, busca rápida e avisos |
-| 11/12/2026 | Ordenação, filtros e tabela maximizada no portfólio; papéis de leitor, editor e administrador no SharePoint; portfólio ranqueado por hard, soft ou hard + soft money na tela inicial |
+| 11/12/2026 | Ordenação, filtros e tabela maximizada no portfólio; papéis de leitor, editor e administrador no SharePoint; portfólio ranqueado por hard, soft ou hard + soft money na tela inicial, com filtros por RT e squad; tela de Analytics (Gestão de valor) com previsto × realizado agrupável por projeto, squad ou RT; mostrar senha; busca de e-mails; rolagem ao topo na troca de telas |
+| 11/12/2026 | Zoom automático ao abrir, com opção fixa em Preferências; importação de projetos por Excel ou CSV com tabela de mapeamento de colunas e planilha modelo |
+| 11/12/2026 | Portfólio ranqueado: coluna Realizado centralizada e separada da barra; explicações do Índice e do Realizado. Tour da Gestão de valor |
+| 11/12/2026 | Nível de gerência (RT › gerência › squad, opcional) na árvore, filtros, ranking, analytics, Excel e SharePoint; status e ponto focal em cada projeto, com coluna e filtros na tabela |
