@@ -53,27 +53,37 @@ A navegação segue o padrão de uma aplicação web:
 - **Cabeçalho com trilha de navegação clicável**, por exemplo *Portfólio / RT de Dados / Gerência de Engenharia / Squad Obras / Verificador / Alavancas*.
 - **Busca rápida** (`Ctrl+K`).
 - **Rolagem:** trocar de tela pela barra lateral, pela trilha ou pela busca volta sempre ao topo da página.
+- **Online agora:** ao lado do menu do usuário, as fotos de quem está com o sistema aberto e o total. Um clique mostra a lista com a tela de cada pessoa.
 - **Menu do usuário.**
 - **Avisos no canto da tela:** confirmam exclusões, importações, login e erros de salvamento.
 
 No celular (largura menor que 760 px), a barra lateral vira um menu aberto pelo botão ☰.
 
 ### Início
-- Saudação com o nome e a foto do usuário.
-- Visão geral do portfólio:
+Organizado em três faixas:
+- **Abertura:** título, atalhos (Abrir portfólio, + Novo projeto, Gestão de valor), saudação com nome, foto e data, e o cartão **Realizado do mês anterior**: quantos projetos com status Gerando valor já lançaram o realizado daquele mês (sem status cadastrados, conta os projetos que já têm algum realizado). O clique abre o portfólio com esses projetos.
+- **Visão geral do portfólio:** quatro cartões lado a lado:
   - número de projetos, RTs, gerências e squads;
   - hard money projetado por ano;
   - capacidade em FTE;
   - realizado acumulado, com o % do projetado no mesmo período.
-- Os 4 projetos atualizados mais recentemente.
-- Atalhos para o portfólio, para criar um projeto e para as configurações.
-- **Portfólio ranqueado**, logo abaixo (botão "Ver portfólio ranqueado ↓"), no estilo do slide de ranking do deck DataCraft:
-  - **Ranquear por:** Hard money (R$ por ano), Soft money (FTE por ano) ou Hard + soft. Neste último, o índice vai de 0 a 100: metade vem do hard money e metade do FTE, cada um relativo ao maior projeto do portfólio. O botão **i** ao lado de "Índice" explica a conta com o 1º projeto do ranking atual como exemplo. A coluna Realizado também tem o seu **i**: ela mostra quanto do hard money previsto já foi realizado.
-  - **Ranking:** posição colorida pela squad, hard money, FTE, VPL, realizado e a barra do critério escolhido. Nos modos hard e soft, a última coluna mostra a parte do total do portfólio.
-  - **Matriz hard × soft money:** eixos em escala logarítmica, quadrantes cortados na mediana (Valor duplo, Foco em hard money, Foco em soft money, A evoluir) e o número de cada ponto igual à posição no ranking.
-  - **Base:** os projetos cadastrados no portfólio, atualizados na hora em que um projeto é criado, editado ou excluído.
-  - **Filtros por RT, gerência e squad:** refazem o ranking, a matriz e as medianas só com os projetos selecionados (as opções mostram quantos projetos cada um tem). Os cartões dos quadrantes apagam o que fica de fora, sem tirar do ranking.
-  - **Clique num projeto:** abre o resumo com o botão Abrir projeto.
+- **Três painéis:**
+  - **Atualizados recentemente:** os 5 últimos projetos alterados, com o status e o hard money por ano.
+  - **Projetos por status:** quantos projetos há em cada status, em barras. Clicar numa linha abre o portfólio já filtrado por aquele status.
+  - **Pendências de cadastro:** quantos projetos estão sem status, sem ponto focal, com governança incompleta ou sem realizado lançado. Clicar numa linha abre o portfólio filtrado para completar.
+
+Quem está online aparece só no cabeçalho (veja [Quem está online](#quem-está-online)).
+
+O portfólio ranqueado não fica mais no Início: ele é uma tela própria, no grupo Analytics.
+
+### Portfólio ranqueado (Analytics)
+Tela própria no menu lateral (Analytics › Portfólio ranqueado), no estilo do slide de ranking do deck DataCraft:
+- **Ranquear por:** Hard money (R$ por ano), Soft money (FTE por ano) ou Hard + soft. Neste último, o índice vai de 0 a 100: metade vem do hard money e metade do FTE, cada um relativo ao maior projeto do portfólio. O botão **i** ao lado de "Índice" explica a conta com o 1º projeto do ranking atual como exemplo. A coluna Realizado também tem o seu **i**: ela mostra quanto do hard money previsto já foi realizado.
+- **Ranking:** posição colorida pela squad, hard money, FTE, VPL, realizado e a barra do critério escolhido. Nos modos hard e soft, a última coluna mostra a parte do total do portfólio.
+- **Matriz hard × soft money:** eixos em escala logarítmica, quadrantes cortados na mediana (Valor duplo, Foco em hard money, Foco em soft money, A evoluir) e o número de cada ponto igual à posição no ranking.
+- **Base:** os projetos cadastrados no portfólio, atualizados na hora em que um projeto é criado, editado ou excluído.
+- **Filtros por RT, gerência e squad:** refazem o ranking, a matriz e as medianas só com os projetos selecionados (as opções mostram quantos projetos cada um tem). Os cartões dos quadrantes apagam o que fica de fora, sem tirar do ranking.
+- **Clique num projeto:** abre o resumo com o botão Abrir projeto.
 
 ### Portfólio
 - **Totais** do portfólio ou do filtro escolhido.
@@ -85,10 +95,14 @@ No celular (largura menor que 760 px), a barra lateral vira um menu aberto pelo 
   - clicar em qualquer nível filtra a lista;
   - ✎ renomeia (e, numa squad, troca o RT e a gerência dela) e × exclui;
   - não é possível excluir um RT, gerência ou squad que ainda tenha squads ou projetos.
-- **Lista de projetos:** cada linha mostra o **status** (selo colorido) e o **ponto focal**, os selos de governança (OKR, MRM, Wave), o hard money por ano, a capacidade, o VPL e o realizado com barra de %. Também mostra a data de atualização quando a tela é larga.
+- **Lista de projetos:** por padrão, cada linha mostra o **status** (selo colorido), o **ponto focal** (coluna própria, opcional), os selos de governança (OKR, MRM, Wave), o hard money por ano, a capacidade, o VPL e o realizado com barra de %. Também mostra a data de atualização quando a tela é larga.
+- **Colunas configuráveis:** o botão de colunas (ao lado do maximizar) abre a lista de colunas. Marque ou desmarque para adicionar ou remover e use ↑ ↓ para mudar a ordem. "Mostrar todas" e "Restaurar padrão" ficam no rodapé. A escolha fica salva neste navegador.
+  - Padrão: Status, Ponto focal, Governança, Hard/ano, Capacidade, VPL, Realizado e Atualizado.
+  - Opcionais: RT, Gerência, Squad, Horas/ano, Memória, Alavancas, Ano 0 e Criado em.
+  - A coluna Projeto e as ações ficam sempre. Com muitas colunas, a tabela rola na horizontal.
 - **Ordenação:** clique no título de qualquer coluna (Projeto, Status, Governança, Hard/ano, Capacidade, VPL, Realizado, Atualizado). Clicar de novo inverte a ordem.
 - **Filtros:** **Status**, **Ponto focal** (lista das pessoas já cadastradas, mais "Sem ponto focal"), OKR, MRM e Wave ID (Sim, Não, Não informado), Governança (com pendência ou completa) e Realizado (com ou sem lançamentos), com contador "x de y projetos" e Limpar filtros.
-- **Maximizar (⤢):** abre a tabela ocupando a tela, com todas as colunas, incluindo Horas/ano e Memória (alavancas com memória de cálculo). Esc ou o mesmo botão restauram.
+- **Maximizar (⤢):** abre a tabela ocupando a tela, com as colunas escolhidas. Esc ou o mesmo botão restauram.
 - **Ações:** Abrir, Duplicar (copia só o projetado) e Excluir.
 - **Busca:** por nome, RT, gerência, squad, ponto focal, status, ID do MRM ou Wave ID.
 - **"+ Novo projeto":** pede nome, RT, gerência, squad, status (padrão Backlog), ponto focal e o ponto de partida. As opções são em branco, projeto exemplo ou um dos modelos: Verificador Inteligente, Atest.AI e PCP + PO.
@@ -239,6 +253,7 @@ O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o p
 
 | Lista | Guarda |
 |---|---|
+| `ValorDados_Presenca` | Quem está com o sistema aberto (renovado a cada 25 s) |
 | `ValorDados_RTs` | RTs cadastrados |
 | `ValorDados_Gerencias` | Gerências de cada RT |
 | `ValorDados_Squads` | Squads de cada RT |
@@ -258,6 +273,14 @@ O botão **Criar listas no SharePoint** cria (ou completa) estas listas, com o p
 - **Permissão:** para criar as listas, é preciso ser proprietário do site ou ter a permissão Gerenciar listas.
 
 ---
+
+## Quem está online
+- **Onde aparece:** só no cabeçalho, em todas as telas: fotos e total, com a lista num clique.
+- **O que mostra:** nome, foto e a tela em que cada pessoa está (Início, Portfólio, Gestão de valor, Portfólio ranqueado, Configurações ou "Projeto · nome do projeto"). Quem tem o sistema aberto em mais de uma aba aparece uma vez, com o número de abas.
+- **SharePoint:** cada pessoa grava um item na lista `ValorDados_Presenca` a cada 25 segundos (colunas E-mail, Tela e Visto em). Conta como online quem foi visto há menos de 75 segundos; quem fecha o sistema some em cerca de 1 minuto. A lista é criada em Configurações › Banco de dados › Conferir e completar as listas. Quem não tem permissão de edição na lista continua vendo os outros, mas não aparece para eles.
+- **Compartilhado pelo Claude:** presença ao vivo pelo recurso de sala da página (capability `room`): quem abre ou fecha aparece ou some na hora. Os nomes e as fotos vêm do perfil da conta.
+- **Modo local:** aparece só você.
+- **O que é compartilhado:** só nome, foto e o nome da tela ou do projeto aberto. Nada do que é digitado vai para a presença.
 
 ## Ajuda dentro do sistema
 
@@ -353,6 +376,17 @@ O primeiro preenchimento de um campo vazio e os ajustes do dia a dia (valores, t
   - Números aceitam formato brasileiro ou americano e sufixos como "1,5 MM" ou "800 mil".
   - **Baixar modelo** gera uma planilha com os títulos já reconhecidos.
   - O leitor de Excel (SheetJS) é carregado do cdnjs na primeira importação, como as bibliotecas do PDF. Sem acesso ao cdnjs, o `.csv` continua funcionando.
+- **Sincronismo com um Excel do SharePoint:** ao clicar em Importar Excel, o sistema pergunta se você quer manter o sincronismo.
+  - **Não, só importar uma vez:** abre o seletor de arquivo do computador (fluxo descrito acima).
+  - **Sim:** disponível quando o sistema roda no SharePoint. Escolha a planilha (.xlsx ou .xlsm) numa biblioteca do mesmo site, pela lista ou colando o link (Compartilhar › Copiar link). Depois vêm a mesma tabela de mapeamento e a escolha do **sentido**:
+    - **Nos dois sentidos (app ↔ Excel):** os campos da ficha (nome, RT, gerência, squad, status, ponto focal, descrição, OKR, MRM e Wave) vão e voltam. Linhas novas no Excel viram projetos; projetos novos no app viram linhas no fim da planilha. Hard money, horas, investimento e custo são calculados pelo app e escritos no Excel (mudar esses números no Excel não altera as alavancas). Uma coluna **ID portfólio** é criada para ligar cada linha ao projeto.
+    - **Só do Excel para o app:** o Excel manda e o arquivo nunca é alterado. Uma edição feita no app fica até aquele campo mudar no Excel.
+  - **Quando roda:** ao abrir o sistema, a cada 2 minutos e alguns segundos depois de um projeto ser salvo. Roda no navegador de editores e administradores, um de cada vez (trava de 90 s na lista Config). O arquivo é gravado com ETag: se alguém alterou o Excel no meio do caminho, nada é aplicado e o ciclo se repete em seguida.
+  - **Conflitos:** se o mesmo campo mudou nos dois lados entre duas sincronizações, vale o app, e o conflito fica no histórico.
+  - **Nada é excluído:** projeto excluído no app mantém a linha no Excel (ela passa a ser ignorada); linha apagada no Excel não exclui o projeto.
+  - **Células com fórmula** nunca são sobrescritas.
+  - **Estado e histórico:** no quadro verde abaixo de "Planilha Excel", com Sincronizar agora e Parar sincronismo. A configuração e o retrato da última sincronização ficam na lista Config (documento `excelSync`).
+  - **Atenção:** no sentido app → Excel, o sistema regrava o arquivo. Valores e fórmulas ficam, mas formatação (cores, bordas, tabelas formatadas, formatação condicional) pode se perder. Prefira uma planilha dedicada; o histórico de versões da biblioteca guarda as versões anteriores.
 - **Exemplo pronto:** `portfolio-exemplo.json` traz 1 RT, 2 gerências, 5 squads (uma delas direto no RT) e 12 projetos, com status e ponto focal (pessoas fictícias). Os números do Verificador, do Atest.AI e do PCP + PO são os reais dos decks; os outros projetos e todo o realizado são **fictícios**, só para demonstração. O arquivo é gerado por `gen_exemplo.js`.
 - **Versões de um projeto:**
   - **Salvar versão** guarda uma cópia do projetado;
@@ -428,6 +462,11 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 | `ger_t.py` | Gerência: árvore, filtros, criação pela chave Gerência/Squad, novo projeto, ficha, status, ponto focal, ranking e analytics |
 | `xls2_t.py` | Excel com gerência, status e ponto focal; atualização que preserva a governança |
 | `spold_t.py` | SharePoint criado antes da gerência: gravação sem as colunas novas e criação da lista de gerências |
+| `cols_t.py` | Colunas da tabela: adicionar, remover, reordenar, ordenar por coluna nova, salvar ao recarregar e restaurar |
+| `cv3_t.py` | Início: presença só no cabeçalho, atalhos das pendências e do realizado do mês |
+| `xsync_t.py` | Sincronismo com Excel do SharePoint: escolha do arquivo, link inválido, importação e ID, Excel → app, app → Excel, projeto novo vira linha, conflito, ETag 412 com nova tentativa, parar |
+| `pres_t.py` | Presença no Claude com sala simulada: três pessoas, duas abas da mesma pessoa, convidado, nome com HTML, saída |
+| `sppres_t.py` | Presença no SharePoint: item próprio gravado, colega ativo aparece, registro antigo some |
 | `xls_t.py` | Importar Excel: mapeamento automático, criação de RTs e squads, atualização de projeto existente, linha sem nome, modelo |
 | `z_t.py` | Zoom automático em telas de 1280 a 1920 px |
 | `rkal_t.py` | Alinhamento das colunas do portfólio ranqueado |
@@ -447,6 +486,8 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 - **Foto do Microsoft 365:** só aparece no SharePoint. No Claude, a foto vem da conta Claude, quando existir.
 - **Lançamentos órfãos:** os lançamentos de uma alavanca excluída ficam guardados no projeto, mas não aparecem mais.
 - **Zoom:** no automático, telas pequenas ou com zoom alto do navegador recebem uma interface menor (mínimo 72%). Se ficar pequeno demais, escolha um valor fixo em Preferências.
+- **Sincronismo com Excel:** o arquivo precisa estar no mesmo site do sistema; com o Excel aberto no aplicativo do computador em modo exclusivo (ou com check-out), a gravação falha e é tentada de novo depois. O sincronismo roda só enquanto alguém com permissão de edição está com o sistema aberto.
+- **Presença no SharePoint:** depende do relógio de cada computador; uma diferença de mais de um minuto pode esconder alguém que está online.
 - **Miniatura na galeria:** a página publicada no Claude não tem miniatura automática, porque usa banco de dados.
 
 ---
@@ -464,3 +505,7 @@ Os testes ponta a ponta usam Playwright com o Chrome:
 | 11/12/2026 | Zoom automático ao abrir, com opção fixa em Preferências; importação de projetos por Excel ou CSV com tabela de mapeamento de colunas e planilha modelo |
 | 11/12/2026 | Portfólio ranqueado: coluna Realizado centralizada e separada da barra; explicações do Índice e do Realizado. Tour da Gestão de valor |
 | 11/12/2026 | Nível de gerência (RT › gerência › squad, opcional) na árvore, filtros, ranking, analytics, Excel e SharePoint; status e ponto focal em cada projeto, com coluna e filtros na tabela |
+| 11/12/2026 | Ponto focal em coluna própria (opcional); escolha de colunas da tabela de projetos, com ordem e 16 colunas disponíveis |
+| 12/12/2026 | Início reorganizado (abertura, visão geral, recentes, status e online); portfólio ranqueado virou tela própria em Analytics; presença de quem está online (SharePoint e Claude) |
+| 12/12/2026 | Início: presença só no cabeçalho; cartão do realizado do mês anterior e painel de pendências de cadastro no lugar |
+| 12/12/2026 | Importar Excel pergunta se quer manter sincronismo; sincronismo com Excel do SharePoint, nos dois sentidos ou só do Excel para o app |
